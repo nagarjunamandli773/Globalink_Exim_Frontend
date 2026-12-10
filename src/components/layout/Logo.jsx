@@ -1,5 +1,5 @@
 import React from 'react';
-import logoImg from '../../../Images/KPL_Logo2.png';
+import logoImg from '../../../Images/KPL_JHS_orange_gradient_transparent.png';
 
 export const Logo = ({ lightText = false }) => {
   return (

@@ -20,6 +20,7 @@ import {
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { KplCardTopBanner } from '../components/common/KplCardTopBanner';
+import kplBackground4K from '../../Images/KPL_Background_4K.png';
 
 /**
  * Dedicated Strategic Partners Login Page
@@ -113,7 +114,11 @@ export const PartnerLogin = ({ onNavigate }) => {
       style={{
         width: '100%',
         minHeight: '100vh',
-        background: '#FFFFFF',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: `url(${kplBackground4K})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
@@ -125,74 +130,7 @@ export const PartnerLogin = ({ onNavigate }) => {
       {/* ── 1. Shared Navigation Header ── */}
       <Header currentRoute="partner-login" bgTheme="light" onNavigate={onNavigate} />
 
-      {/* ── 2. Background World Map Layer (Fitted matching Customer Login & Portal Login) ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '72px',
-          left: 0,
-          right: 0,
-          bottom: '80px',
-          pointerEvents: 'none',
-          zIndex: 0,
-          overflow: 'hidden',
-        }}
-      >
-        <img
-          src="/KPL_Background_Fitted.png"
-          alt=""
-          onError={(e) => {
-            e.currentTarget.src = '/KPL_Background_4K.png';
-          }}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'fill',
-            display: 'block',
-            opacity: 0.95,
-          }}
-        />
-      </div>
-
-      {/* ── 3. Subtle International Shipping Route Curved Dashed Lines ── */}
-      <svg
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 0,
-          opacity: 0.32,
-        }}
-      >
-        <path
-          d="M 120 380 Q 420 180 720 340 T 1320 280"
-          fill="none"
-          stroke="#FF7900"
-          strokeWidth="1.5"
-          strokeDasharray="5,6"
-        />
-        <path
-          d="M 280 520 Q 560 380 940 460 T 1520 360"
-          fill="none"
-          stroke="#FF9A35"
-          strokeWidth="1.2"
-          strokeDasharray="4,6"
-        />
-        <path
-          d="M 60 440 Q 320 620 820 480 T 1420 540"
-          fill="none"
-          stroke="#FFB77F"
-          strokeWidth="1.2"
-          strokeDasharray="3,7"
-        />
-      </svg>
-
-      {/* ── 4. Main Stage Content ── */}
+      {/* ── 2. Main Stage Content ── */}
       <main
         style={{
           position: 'relative',

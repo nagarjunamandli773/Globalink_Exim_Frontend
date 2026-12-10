@@ -22,6 +22,7 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { KplCardTopBanner } from '../components/common/KplCardTopBanner';
 import { EmployeeBadgeIcon } from '../components/common/EmployeeBadgeIcon';
+import kplBackground4K from '../../Images/KPL_Background_4K.png';
 
 /**
  * Dedicated Employee Login Page (Employee Portal)
@@ -131,7 +132,11 @@ export const EmployeeLogin = ({ onNavigate }) => {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: `url(${kplBackground4K})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         color: '#0E2A5C',
         overflowX: 'hidden',
         fontFamily: 'var(--font-body)',
@@ -146,73 +151,7 @@ export const EmployeeLogin = ({ onNavigate }) => {
         onTrackClick={() => onNavigate && onNavigate('track-shipment')}
       />
 
-      {/* ── 2. Background World Map Layer (Fits Section Exactly Like Customer Login) ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '72px',
-          left: 0,
-          right: 0,
-          bottom: '80px',
-          pointerEvents: 'none',
-          zIndex: 0,
-          overflow: 'hidden',
-        }}
-      >
-        <img
-          src="/KPL_Background_Fitted.png"
-          alt=""
-          onError={(e) => {
-            e.currentTarget.src = '/KPL_Background_4K.png';
-          }}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'fill',
-            display: 'block',
-            opacity: 0.95,
-          }}
-        />
-      </div>
-
-      {/* ── 3. Subtle International Shipping Route Curved Lines Overlay ── */}
-      <svg
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 0,
-          opacity: 0.32,
-        }}
-      >
-        <path
-          d="M 120 380 Q 420 180 720 340 T 1320 280"
-          fill="none"
-          stroke="url(#orangeGradEmp)"
-          strokeWidth="1.6"
-          strokeDasharray="4 4"
-        />
-        <path
-          d="M 80 500 Q 380 320 680 440 T 1280 400"
-          fill="none"
-          stroke="rgba(255, 121, 0, 0.2)"
-          strokeWidth="1.2"
-        />
-        <defs>
-          <linearGradient id="orangeGradEmp" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FF7900" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#FF7900" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#FF7900" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      {/* ── 4. Main Stage Content ── */}
+      {/* ── 2. Main Stage Content ── */}
       <main
         style={{
           position: 'relative',

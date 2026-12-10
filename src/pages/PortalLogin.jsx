@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
+import kplBackground4K from '../../Images/KPL_Background_4K.png';
 import { AgentNetworkIcon } from '../components/common/AgentNetworkIcon';
 import { VendorStoreIcon } from '../components/common/VendorStoreIcon';
 import { EmployeeBadgeIcon } from '../components/common/EmployeeBadgeIcon';
@@ -34,7 +35,7 @@ const PORTAL_CARDS = [
   {
     id: 'customer',
     title: 'Customer Login',
-    description: 'Track your shipments,\nmanage orders',
+    description: 'Track your shipments, manage orders',
     icon: UserRound,
     route: '/customer/login',
     badge: 'Customer Portal',
@@ -43,7 +44,7 @@ const PORTAL_CARDS = [
   {
     id: 'partner',
     title: 'Partner Login',
-    description: 'Collaborate with us\nglobally',
+    description: 'Collaborate with us globally',
     icon: Handshake,
     route: '/partner/login',
     badge: 'Strategic Partners',
@@ -52,7 +53,7 @@ const PORTAL_CARDS = [
   {
     id: 'agent',
     title: 'Agent Login',
-    description: 'Manage bookings and\nshipments',
+    description: 'Manage bookings and shipments',
     icon: AgentNetworkIcon,
     route: '/agent/login',
     badge: 'Freight Agent Network',
@@ -70,7 +71,7 @@ const PORTAL_CARDS = [
   {
     id: 'admin',
     title: 'Admin Login',
-    description: 'Manage portal\noperations',
+    description: 'Manage portal operations',
     icon: Settings,
     route: '/admin/login',
     badge: 'Operations Desk',
@@ -140,33 +141,33 @@ const PortalLoginCard = ({ card, index, onSelect }) => {
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{
         y: -3,
-        scale: 1.018,
-        borderColor: 'rgba(255, 121, 0, 0.55)',
+        scale: 1.015,
+        borderColor: 'rgba(255, 121, 0, 0.65)',
         boxShadow:
-          '0 14px 32px rgba(255, 121, 0, 0.18), 0 4px 14px rgba(0, 0, 0, 0.04), inset 0 1px 2px rgba(255, 255, 255, 1)',
+          '0 16px 34px rgba(255, 121, 0, 0.16), 0 6px 16px rgba(14, 42, 92, 0.06), inset 0 1px 2px rgba(255, 255, 255, 1)',
       }}
-      whileTap={{ scale: 0.982 }}
+      whileTap={{ scale: 0.985 }}
       onClick={() => onSelect(card)}
       style={{
         background: isHovered
-          ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 248, 240, 0.85) 100%)'
-          : 'linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 100%)',
+          ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 247, 237, 0.92) 100%)'
+          : 'linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.72) 100%)',
         backdropFilter: 'blur(16px) saturate(180%)',
         WebkitBackdropFilter: 'blur(16px) saturate(180%)',
-        borderRadius: '13px',
+        borderRadius: '14px',
         border: isHovered
-          ? '1.5px solid rgba(255, 121, 0, 0.55)'
-          : '1.5px solid rgba(255, 255, 255, 0.88)',
+          ? '1.5px solid rgba(255, 121, 0, 0.65)'
+          : '1.5px solid rgba(226, 232, 240, 0.95)',
         boxShadow: isHovered
-          ? '0 10px 24px rgba(255, 121, 0, 0.18), 0 3px 10px rgba(0, 0, 0, 0.04), inset 0 1px 2px rgba(255, 255, 255, 1)'
-          : '0 3px 14px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(255, 121, 0, 0.04), inset 0 1px 1.5px rgba(255, 255, 255, 0.95)',
-        padding: '9px 12px',
+          ? '0 12px 28px rgba(255, 121, 0, 0.16), 0 4px 12px rgba(14, 42, 92, 0.05), inset 0 1px 2px rgba(255, 255, 255, 1)'
+          : '0 4px 16px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(255, 121, 0, 0.05), inset 0 1px 1.5px rgba(255, 255, 255, 0.95)',
+        padding: '13px 14px 13px 15px',
         display: 'flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '12px',
         cursor: 'pointer',
         transition: 'background 0.25s, border-color 0.25s, box-shadow 0.25s',
-        minHeight: '62px',
+        minHeight: '72px',
         boxSizing: 'border-box',
         userSelect: 'none',
       }}
@@ -182,17 +183,18 @@ const PortalLoginCard = ({ card, index, onSelect }) => {
             : { repeat: Infinity, duration: 3 + index * 0.4, ease: 'easeInOut' },
         }}
         style={{
-          width: '32px',
-          height: '32px',
-          minWidth: '32px',
+          width: '42px',
+          height: '42px',
+          minWidth: '42px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, #FF9A35 0%, #FF7900 60%, #FF6500 100%)',
+          background: 'linear-gradient(145deg, #FF9E3D 0%, #FF7900 55%, #EA580C 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.45)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           boxShadow: isHovered
-            ? '0 0 0 3.5px rgba(255, 121, 0, 0.25), 0 5px 15px rgba(255, 121, 0, 0.45)'
-            : '0 2.5px 8px rgba(255, 121, 0, 0.32)',
+            ? '0 0 0 4px rgba(255, 121, 0, 0.22), 0 6px 16px rgba(234, 88, 12, 0.40), inset 0 1px 2px rgba(255, 255, 255, 0.45)'
+            : '0 4px 10px rgba(234, 88, 12, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.4)',
           color: '#FFFFFF',
           flexShrink: 0,
           transition: 'box-shadow 0.25s ease',
@@ -202,43 +204,43 @@ const PortalLoginCard = ({ card, index, onSelect }) => {
           animate={getIconAnimation()}
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          <IconComponent size={card.id === 'agent' ? 19 : (card.id === 'vendor' || card.id === 'employee' ? 18 : 16)} color="#FFFFFF" strokeWidth={2.0} />
+          <IconComponent size={card.id === 'agent' ? 22 : (card.id === 'vendor' || card.id === 'employee' ? 21 : 19)} color="#FFFFFF" strokeWidth={2.0} />
         </motion.div>
       </motion.div>
 
       {/* Thin Vertical Orange Separator Line */}
       <div
         style={{
-          width: '1px',
-          height: '26px',
-          background: '#FF7900',
-          opacity: 0.9,
+          width: '1.5px',
+          height: '34px',
+          background: 'linear-gradient(180deg, rgba(255, 121, 0, 0.14) 0%, #FF7900 50%, rgba(255, 121, 0, 0.14) 100%)',
+          borderRadius: '2px',
           flexShrink: 0,
         }}
       />
 
       {/* Card Title & Description */}
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ flex: 1, minWidth: 0, paddingRight: '2px' }}>
         <motion.div
-          animate={{ color: isHovered ? '#FF7900' : '#171717' }}
+          animate={{ color: isHovered ? '#EA580C' : '#0E2A5C' }}
           transition={{ duration: 0.2 }}
           style={{
-            fontSize: '12px',
+            fontSize: '15px',
             fontWeight: '750',
-            letterSpacing: '-0.1px',
-            lineHeight: 1.2,
+            fontFamily: 'var(--font-heading)',
+            letterSpacing: '-0.2px',
+            lineHeight: 1.25,
           }}
         >
           {card.title}
         </motion.div>
         <div
           style={{
-            fontSize: '9.5px',
-            color: '#454B55',
+            fontSize: '11.5px',
+            color: '#475569',
             fontWeight: '500',
-            lineHeight: '12px',
+            lineHeight: '1.35',
             marginTop: '2px',
-            whiteSpace: 'pre-line',
           }}
         >
           {card.description}
@@ -247,26 +249,26 @@ const PortalLoginCard = ({ card, index, onSelect }) => {
 
       {/* Circular Orange Arrow Button with Slide & Pop on Hover */}
       <motion.div
-        animate={isHovered ? { x: 3, scale: 1.12 } : { x: [0, 2, 0], scale: 1 }}
+        animate={isHovered ? { x: 2, scale: 1.08 } : { x: [0, 2, 0], scale: 1 }}
         transition={
           isHovered
             ? { type: 'spring', stiffness: 450, damping: 18 }
             : { repeat: Infinity, duration: 2.4, ease: 'easeInOut' }
         }
         style={{
-          width: '23px',
-          height: '23px',
-          minWidth: '23px',
+          width: '30px',
+          height: '30px',
+          minWidth: '30px',
           borderRadius: '50%',
           background: isHovered
-            ? 'linear-gradient(135deg, #FF7900 0%, #FF5A00 100%)'
-            : 'linear-gradient(135deg, #FF9A35 0%, #FF7900 100%)',
+            ? 'linear-gradient(145deg, #FF7900 0%, #EA580C 100%)'
+            : 'linear-gradient(145deg, #FF9E3D 0%, #FF7900 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           boxShadow: isHovered
-            ? '0 3.5px 12px rgba(255, 121, 0, 0.45)'
-            : '0 2px 7px rgba(255, 121, 0, 0.32)',
+            ? '0 4px 12px rgba(234, 88, 12, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.4)'
+            : '0 2.5px 8px rgba(255, 121, 0, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
           color: '#FFFFFF',
           flexShrink: 0,
           transition: 'background 0.2s, box-shadow 0.2s',
@@ -276,7 +278,7 @@ const PortalLoginCard = ({ card, index, onSelect }) => {
           animate={isHovered ? { x: 1 } : { x: 0 }}
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          <ArrowRight size={11.5} color="#FFFFFF" strokeWidth={2.5} />
+          <ArrowRight size={14.5} color="#FFFFFF" strokeWidth={2.5} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -373,7 +375,11 @@ export const PortalLogin = ({ onNavigate, type }) => {
       style={{
         width: '100%',
         minHeight: '100vh',
-        background: '#FFFFFF',
+        backgroundColor: '#F8FAFC',
+        backgroundImage: `url(${kplBackground4K})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
@@ -391,74 +397,7 @@ export const PortalLogin = ({ onNavigate, type }) => {
         onTrackClick={() => onNavigate && onNavigate('track-shipment')}
       />
 
-      {/* ── 2. Background World Map Layer (Fits Section Exactly Like Get a Quote) ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '72px',
-          left: 0,
-          right: 0,
-          bottom: '80px',
-          pointerEvents: 'none',
-          zIndex: 0,
-          overflow: 'hidden',
-        }}
-      >
-        <img
-          src="/KPL_Background_Fitted.png"
-          alt=""
-          onError={(e) => {
-            e.currentTarget.src = '/KPL_Background_4K.png';
-          }}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'fill',
-            display: 'block',
-            opacity: 0.95,
-          }}
-        />
-      </div>
-
-      {/* ── 3. Subtle International Shipping Route Curved Lines Overlay ── */}
-      <svg
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 0,
-          opacity: 0.32,
-        }}
-      >
-        <path
-          d="M 120 380 Q 420 180 720 340 T 1320 280"
-          fill="none"
-          stroke="#FF7900"
-          strokeWidth="1.5"
-          strokeDasharray="5,6"
-        />
-        <path
-          d="M 280 520 Q 560 380 940 460 T 1520 360"
-          fill="none"
-          stroke="#FF9A35"
-          strokeWidth="1.2"
-          strokeDasharray="4,6"
-        />
-        <path
-          d="M 60 440 Q 320 620 820 480 T 1420 540"
-          fill="none"
-          stroke="#FFB77F"
-          strokeWidth="1.2"
-          strokeDasharray="3,7"
-        />
-      </svg>
-
-      {/* ── 4. Main Stage Content ── */}
+      {/* ── 2. Main Stage Content ── */}
       <main
         style={{
           position: 'relative',
@@ -513,7 +452,7 @@ export const PortalLogin = ({ onNavigate, type }) => {
         </div>
 
         {/* ── 5. Main Login Container Card (Refined Glassmorphism Look) ── */}
-        <div style={{ position: 'relative', width: '100%', maxWidth: '680px', margin: '0 auto' }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '780px', margin: '0 auto' }}>
           {/* Ambient Lighting Orbs behind glass for refraction depth */}
           <div
             aria-hidden="true"
@@ -551,14 +490,14 @@ export const PortalLogin = ({ onNavigate, type }) => {
             style={{
               width: '100%',
               background:
-                'linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.52) 50%, rgba(255, 248, 238, 0.65) 100%)',
+                'linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 248, 238, 0.72) 100%)',
               backdropFilter: 'blur(22px) saturate(190%)',
               WebkitBackdropFilter: 'blur(22px) saturate(190%)',
               borderRadius: '24px',
-              border: '1.5px solid #FFD0A8',
+              border: '1.5px solid rgba(255, 196, 148, 0.8)',
               boxShadow:
-                '0 24px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(255, 121, 0, 0.12), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(255, 121, 0, 0.08)',
-              padding: '34px 28px 22px 28px',
+                '0 24px 60px rgba(14, 42, 92, 0.08), 0 8px 24px rgba(255, 121, 0, 0.12), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(255, 121, 0, 0.08)',
+              padding: '38px 32px 34px 32px',
               boxSizing: 'border-box',
               position: 'relative',
               zIndex: 1,
@@ -570,15 +509,15 @@ export const PortalLogin = ({ onNavigate, type }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '14px',
+                gap: '16px',
                 marginTop: '2px',
               }}
             >
               {/* Left Orange Decorative Gradient Line */}
               <div
                 style={{
-                  width: '46px',
-                  height: '2px',
+                  width: '54px',
+                  height: '2.5px',
                   background: 'linear-gradient(90deg, rgba(255, 121, 0, 0) 0%, #FF7900 100%)',
                   borderRadius: '2px',
                 }}
@@ -586,11 +525,11 @@ export const PortalLogin = ({ onNavigate, type }) => {
 
               <h1
                 style={{
-                  fontSize: 'clamp(23px, 2.5vw, 28px)',
+                  fontSize: 'clamp(26px, 2.8vw, 32px)',
                   fontWeight: '800',
-                  color: '#171717',
+                  color: '#0E2A5C',
                   margin: 0,
-                  letterSpacing: '-0.4px',
+                  letterSpacing: '-0.5px',
                   lineHeight: '1.15',
                   fontFamily: 'var(--font-heading)',
                   textAlign: 'center',
@@ -602,22 +541,22 @@ export const PortalLogin = ({ onNavigate, type }) => {
               {/* Right Orange Decorative Gradient Line */}
               <div
                 style={{
-                  width: '46px',
-                  height: '2px',
+                  width: '54px',
+                  height: '2.5px',
                   background: 'linear-gradient(90deg, #FF7900 0%, rgba(255, 121, 0, 0) 100%)',
                   borderRadius: '2px',
                 }}
               />
             </div>
 
-            {/* Subheading (Reduced Text Size) */}
+            {/* Subheading */}
             <p
               style={{
                 textAlign: 'center',
-                color: '#454B55',
-                fontSize: '12.5px',
+                color: '#475569',
+                fontSize: '13.5px',
                 fontWeight: '600',
-                margin: '4px 0 18px 0',
+                margin: '6px 0 22px 0',
                 fontFamily: 'var(--font-body)',
                 letterSpacing: '-0.1px',
               }}
@@ -625,14 +564,14 @@ export const PortalLogin = ({ onNavigate, type }) => {
               Access Your Account
             </p>
 
-            {/* ── 7. Login Portal Cards: 2 Columns × 3 Rows (Glass Look & Icon Animations) ── */}
+            {/* ── 7. Login Portal Cards: 2 Columns × 3 Rows (Corporate Glass Look & Icon Animations) ── */}
             <div
               className="portal-cards-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(2, 1fr)',
-                gap: '11px 13px',
-                marginBottom: '16px',
+                gap: '14px 16px',
+                marginBottom: 0,
               }}
             >
               {PORTAL_CARDS.map((card, idx) => (
@@ -643,141 +582,6 @@ export const PortalLogin = ({ onNavigate, type }) => {
                   onSelect={handleOpenAuth}
                 />
               ))}
-            </div>
-
-            {/* ── 12. OR Separator with Orange Horizontal Lines ── */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '14px',
-                margin: '4px 0 14px 0',
-              }}
-            >
-              <div
-                style={{
-                  flex: 1,
-                  maxWidth: '135px',
-                  height: '1.5px',
-                  background: 'linear-gradient(90deg, rgba(255, 121, 0, 0.05) 0%, #FF7900 100%)',
-                  borderRadius: '2px',
-                }}
-              />
-              <span
-                style={{
-                  fontSize: '11.5px',
-                  fontWeight: '800',
-                  color: '#171717',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                OR
-              </span>
-              <div
-                style={{
-                  flex: 1,
-                  maxWidth: '135px',
-                  height: '1.5px',
-                  background: 'linear-gradient(90deg, #FF7900 0%, rgba(255, 121, 0, 0.05) 100%)',
-                  borderRadius: '2px',
-                }}
-              />
-            </div>
-
-            {/* ── 13. Secure Login Primary Button (Reduced Size) ── */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-              <motion.button
-                whileHover={{ scale: 1.035, y: -2, boxShadow: '0 10px 28px rgba(255, 121, 0, 0.50)' }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() =>
-                  handleOpenAuth({
-                    id: 'secure-login',
-                    title: 'Secure Unified Gateway',
-                    badge: 'Enterprise 256-Bit SSL',
-                    icon: Lock,
-                  })
-                }
-                style={{
-                  background: 'linear-gradient(135deg, #FF9A35 0%, #FF7900 55%, #FF6500 100%)',
-                  color: '#FFFFFF',
-                  border: 'none',
-                  borderRadius: '999px',
-                  padding: '9px 28px',
-                  minWidth: '220px',
-                  height: '38px',
-                  fontSize: '13.5px',
-                  fontWeight: '800',
-                  letterSpacing: '-0.1px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '7px',
-                  cursor: 'pointer',
-                  boxShadow: '0 6px 20px rgba(255, 121, 0, 0.38)',
-                  fontFamily: 'var(--font-body)',
-                  transition: 'box-shadow 0.25s ease',
-                }}
-              >
-                <motion.div
-                  animate={{ scale: [1, 1.15, 1], rotate: [0, -5, 5, 0] }}
-                  transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
-                  style={{ display: 'inline-flex', alignItems: 'center' }}
-                >
-                  <Lock size={14} color="#FFFFFF" strokeWidth={2.4} />
-                </motion.div>
-                <span>Secure Login</span>
-              </motion.button>
-            </div>
-
-            {/* ── 14. Footer Links: Forgot Password? | Need Help? ── */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '12px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-              }}
-            >
-              <button
-                onClick={() => setShowForgotPassword(true)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#171717',
-                  textDecoration: 'underline',
-                  cursor: 'pointer',
-                  padding: 0,
-                  fontSize: '11.5px',
-                  fontWeight: '700',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={(e) => (e.target.style.color = '#FF7900')}
-                onMouseLeave={(e) => (e.target.style.color = '#171717')}
-              >
-                Forgot Password?
-              </button>
-              <span style={{ color: '#CBD5E1', fontWeight: '400' }}>|</span>
-              <button
-                onClick={() => setShowNeedHelp(true)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#171717',
-                  textDecoration: 'underline',
-                  cursor: 'pointer',
-                  padding: 0,
-                  fontSize: '11.5px',
-                  fontWeight: '700',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={(e) => (e.target.style.color = '#FF7900')}
-                onMouseLeave={(e) => (e.target.style.color = '#171717')}
-              >
-                Need Help?
-              </button>
             </div>
           </motion.div>
         </div>
@@ -1403,10 +1207,10 @@ export const PortalLogin = ({ onNavigate, type }) => {
 
       {/* ── Responsive Styling via Style Tag ── */}
       <style>{`
-        @media (max-width: 640px) {
+        @media (max-width: 720px) {
           .portal-cards-grid {
             grid-template-columns: 1fr !important;
-            gap: 10px !important;
+            gap: 12px !important;
           }
         }
       `}</style>
