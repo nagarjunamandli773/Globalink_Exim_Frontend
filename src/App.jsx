@@ -31,6 +31,13 @@ import { AboutOurCompany } from './pages/AboutOurCompany';
 import { OurVision } from './pages/OurVision';
 import { OurMission } from './pages/OurMission';
 import { Careers } from './pages/Careers';
+import { AdminPortal } from './pages/portals/AdminPortal';
+import { CustomerPortal } from './pages/portals/CustomerPortal';
+import { PartnerPortal } from './pages/portals/PartnerPortal';
+import { AgentPortal } from './pages/portals/AgentPortal';
+import { EmployeePortal } from './pages/portals/EmployeePortal';
+import { VendorPortal } from './pages/portals/VendorPortal';
+import { SecurePortal } from './pages/portals/SecurePortal';
 
 import { AirplaneScrollbar } from './components/common/AirplaneScrollbar';
 import { LoadingProvider, useLoading } from './context/LoadingContext';
@@ -121,6 +128,18 @@ function AppContent() {
     }
   }, [currentRoute]);
 
+  const portalWorkspaceRoutes = {
+    'admin-portal': AdminPortal,
+    'customer-portal': CustomerPortal,
+    'partner-portal': PartnerPortal,
+    'agent-portal': AgentPortal,
+    'employee-portal': EmployeePortal,
+    'vendor-portal': VendorPortal,
+    'secure-portal': SecurePortal,
+  };
+
+  const isBlankPortalWorkspace = Boolean(portalWorkspaceRoutes[currentRoute]);
+
   const portalOverviewRoutes = [
     'portals-login',
     'portal-login',
@@ -150,6 +169,11 @@ function AppContent() {
   ];
 
   const renderContent = () => {
+    const WorkspaceComponent = portalWorkspaceRoutes[currentRoute];
+    if (WorkspaceComponent) {
+      return <WorkspaceComponent onNavigate={handleNavigate} />;
+    }
+
     if (currentRoute === 'partner-login' || currentRoute === 'strategic-partners' || currentRoute === 'partner') {
       return <PartnerLogin onNavigate={handleNavigate} />;
     }
@@ -301,9 +325,9 @@ function AppContent() {
 
   return (
     <>
-      <AirplaneScrollbar />
-      <TopProgressBar />
-      <LiveTelemetryBadge />
+      {!isBlankPortalWorkspace && <AirplaneScrollbar />}
+      {!isBlankPortalWorkspace && <TopProgressBar />}
+      {!isBlankPortalWorkspace && <LiveTelemetryBadge />}
 
       <AnimatePresence mode="wait">
         <motion.div
