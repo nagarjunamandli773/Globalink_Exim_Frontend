@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   UserRound,
@@ -45,6 +45,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Email Address / Customer ID',
     idPlaceholder: 'Enter your email or customer ID',
     badge: 'Customer Portal',
+    workspaceRoute: 'customer-portal',
   },
   partner: {
     firstWord: 'Partner',
@@ -53,6 +54,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Partner Email / Partner ID',
     idPlaceholder: 'Enter your partner email or ID',
     badge: 'Strategic Partners',
+    workspaceRoute: 'partner-portal',
   },
   agent: {
     firstWord: 'Agent',
@@ -61,6 +63,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Freight Agent Email / Agent ID',
     idPlaceholder: 'Enter your agent email or ID',
     badge: 'Freight Agent Network',
+    workspaceRoute: 'agent-portal',
   },
   employee: {
     firstWord: 'Employee',
@@ -69,6 +72,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Staff Email / Employee ID',
     idPlaceholder: 'Enter your staff email or ID',
     badge: 'Enterprise Staff',
+    workspaceRoute: 'employee-portal',
   },
   admin: {
     firstWord: 'Admin',
@@ -77,6 +81,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Admin Work Email / Admin ID',
     idPlaceholder: 'Enter your administrator credentials',
     badge: 'Operations Desk',
+    workspaceRoute: 'admin-portal',
   },
   vendor: {
     firstWord: 'Vendor',
@@ -85,6 +90,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Supplier Email / Vendor ID',
     idPlaceholder: 'Enter your vendor email or ID',
     badge: 'Supplier Network',
+    workspaceRoute: 'vendor-portal',
   },
   secure: {
     firstWord: 'Secure',
@@ -93,6 +99,7 @@ const PORTAL_CONFIGS = {
     idLabel: 'Corporate Email / Unified ID',
     idPlaceholder: 'Enter your corporate email or ID',
     badge: 'Unified Gateway',
+    workspaceRoute: 'secure-portal',
   },
 };
 
@@ -134,8 +141,15 @@ export const CustomerLogin = ({ onNavigate, portalType = 'customer' }) => {
   const [regSuccess, setRegSuccess] = useState(false);
   const [regSubmitting, setRegSubmitting] = useState(false);
 
+  const loginTimerRef = useRef(null);
+  const redirectTimerRef = useRef(null);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return () => {
+      clearTimeout(loginTimerRef.current);
+      clearTimeout(redirectTimerRef.current);
+    };
   }, []);
 
   const handleLoginSubmit = (e) => {
@@ -146,14 +160,16 @@ export const CustomerLogin = ({ onNavigate, portalType = 'customer' }) => {
     }
     setAuthError('');
     setIsSubmitting(true);
+    clearTimeout(loginTimerRef.current);
+    clearTimeout(redirectTimerRef.current);
 
-    // Simulate enterprise authentication handshake
-    setTimeout(() => {
+    // Simulate enterprise authentication handshake and open portal workspace
+    loginTimerRef.current = setTimeout(() => {
       setIsSubmitting(false);
       setAuthSuccess(true);
-      setTimeout(() => {
-        if (onNavigate) onNavigate('home');
-      }, 1600);
+      redirectTimerRef.current = setTimeout(() => {
+        if (onNavigate) onNavigate(portalConfig.workspaceRoute);
+      }, 700);
     }, 1100);
   };
 
@@ -466,7 +482,7 @@ export const CustomerLogin = ({ onNavigate, portalType = 'customer' }) => {
                   }}
                 >
                   <CheckCircle2 size={16} color="#10B981" />
-                  <span>Welcome back! Authenticating Customer Portal...</span>
+                  <span>Welcome back! Opening {portalConfig.badge}...</span>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
@@ -67,8 +67,15 @@ export const VendorLogin = ({ onNavigate }) => {
   const [registerSubmitting, setRegisterSubmitting] = useState(false);
   const [registerSubmitted, setRegisterSubmitted] = useState(false);
 
+  const loginTimerRef = useRef(null);
+  const redirectTimerRef = useRef(null);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return () => {
+      clearTimeout(loginTimerRef.current);
+      clearTimeout(redirectTimerRef.current);
+    };
   }, []);
 
   const handleLoginSubmit = (e) => {
@@ -89,9 +96,14 @@ export const VendorLogin = ({ onNavigate }) => {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    clearTimeout(loginTimerRef.current);
+    clearTimeout(redirectTimerRef.current);
+    loginTimerRef.current = setTimeout(() => {
       setIsSubmitting(false);
       setAuthSuccess(true);
+      redirectTimerRef.current = setTimeout(() => {
+        if (onNavigate) onNavigate('vendor-portal');
+      }, 700);
     }, 1200);
   };
 

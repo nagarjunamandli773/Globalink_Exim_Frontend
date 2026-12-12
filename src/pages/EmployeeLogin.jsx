@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
@@ -64,8 +64,15 @@ export const EmployeeLogin = ({ onNavigate }) => {
   const [hrSubmitting, setHrSubmitting] = useState(false);
   const [hrSubmitted, setHrSubmitted] = useState(false);
 
+  const loginTimerRef = useRef(null);
+  const redirectTimerRef = useRef(null);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return () => {
+      clearTimeout(loginTimerRef.current);
+      clearTimeout(redirectTimerRef.current);
+    };
   }, []);
 
   const handleLoginSubmit = (e) => {
@@ -86,9 +93,14 @@ export const EmployeeLogin = ({ onNavigate }) => {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    clearTimeout(loginTimerRef.current);
+    clearTimeout(redirectTimerRef.current);
+    loginTimerRef.current = setTimeout(() => {
       setIsSubmitting(false);
       setAuthSuccess(true);
+      redirectTimerRef.current = setTimeout(() => {
+        if (onNavigate) onNavigate('employee-portal');
+      }, 700);
     }, 1200);
   };
 
